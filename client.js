@@ -606,6 +606,12 @@ window.__ModuleLoader__.load({
      */
     const CHROME_CSS = [
       'button[class*="newSession"]{display:none !important}',
+      // DSH 0.3 added a 6px bottom margin to the New Session row. With the
+      // shipped button hidden above, that row paints nothing but still pushes
+      // the whole panel list (and the mode capsule with it) 6px down. Drop the
+      // margin only while the sidebar is wide, where the capsule replaces the
+      // button; the rail keeps the shell's own spacing around its icon row.
+      'html:has(nav[class*="panelList"] span[class*="panelTitle"]) div[class*="newSessionRow"]:has(button[class*="newSession"]){margin-bottom:0 !important}',
       `html[${MODE_ATTRIBUTE}="daily"] [class*="heroWorkspaceRow"]{display:none !important}`,
       `html[${MODE_ATTRIBUTE}="daily"] [data-slot="conversation.session.header.actions"] > span[title] > svg{display:none !important}`,
       '[data-row-key^="session:"]:not(:has(> [class*="_time"])):not(:has(> [class*="_rowActions"])){display:none !important}',
@@ -621,6 +627,11 @@ window.__ModuleLoader__.load({
       `${MODE_HALF_DAILY} button[class*="panelUnpin"],${MODE_HALF_WORK} button[class*="panelUnpin"]{display:none !important}`,
       `${MODE_HALF_DAILY} button[class*="panelRow"],${MODE_HALF_WORK} button[class*="panelRow"]{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:32px;min-height:32px;margin:0;padding:0 6px;border:0;border-radius:14px;background:transparent !important;color:var(--dsw-alias-label-secondary);font:inherit;font-size:14px;line-height:22px}`,
       `${MODE_HALF_DAILY} button[class*="panelRow"] > *,${MODE_HALF_WORK} button[class*="panelRow"] > *{position:relative;z-index:1}`,
+      // DSH 0.3 renders an empty `panelTrailing` span in every panel row, and
+      // its own `margin-left:auto` absorbs the free space, leaving the icon and
+      // label pinned to the left even under `justify-content:center`. The span
+      // carries nothing on the two mode rows, so take it out of their flow.
+      `${MODE_HALF_DAILY} button[class*="panelRow"] > [class*="panelTrailing"],${MODE_HALF_WORK} button[class*="panelRow"] > [class*="panelTrailing"]{display:none !important}`,
       // The selected thumb and its ink. The fill keeps the theme's primary
       // colour but sits at 70% — between a glare and a wash — so the white
       // pill in a dark theme reads as a soft light grey. Only the pill dims;
