@@ -1,5 +1,7 @@
 # 关于这个 fork
 
+> **本仓库已停止维护，不再更新。** 作者已迁移至 DSH 自带的聊天模式，项目重构后位于 **[llql1211/DSH-ChatUI](https://github.com/llql1211/DSH-ChatUI)**；本文仅作存档参考。
+
 `llql1211/DSH-DailyChat` 是 [corlinniu/dsh-daily-chat](https://github.com/corlinniu/dsh-daily-chat) 的 fork。上游负责插件本体；这个 fork 只收纳本地定制：侧边栏的「聊天 / 工作」模式胶囊、`Ctrl+Alt+D` 切换快捷键、日常会话行的原生「更多」与状态点，以及日常人格里的 LaTeX 公式提示词。
 
 插件做什么、怎么装、怎么用，仍以 [README](../README.md) 为准；本文只讲 fork 的定位、基线和维护方式。

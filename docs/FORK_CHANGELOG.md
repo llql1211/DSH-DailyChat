@@ -11,6 +11,10 @@
 
 ## [未发布]
 
+### Deprecated
+
+- 本仓库已停止维护（Archived），不再更新；作者已迁移至 DSH 自带的聊天模式，项目重构后位于 [llql1211/DSH-ChatUI](https://github.com/llql1211/DSH-ChatUI)。README 与 fork 文档顶部已加存档提示。
+
 ### Fixed
 
 - 修复日常聊天会话行「更多」按钮出现灰色方块背景：DSH 的 `contextMenu.button` 工厂不接受 `className`，缺 `size` 时会渲染成未加样式的原生按钮；改用工厂自带的 `size: 'row'`，与工作模式会话行一致。

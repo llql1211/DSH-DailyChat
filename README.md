@@ -1,3 +1,10 @@
+> [!WARNING]
+> **本仓库已停止维护（Archived），不再更新。**
+>
+> 作者已迁移至 DSH 自带的聊天模式，并将项目重构为新仓库 **[llql1211/DSH-ChatUI](https://github.com/llql1211/DSH-ChatUI)**。
+>
+> 本仓库保留全部历史内容，仅作存档参考，不再处理 issue、PR 或功能更新。新功能、问题反馈与贡献请前往新仓库。
+
 # dsh-daily-chat
 
 > 本仓库是 [corlinniu/dsh-daily-chat](https://github.com/corlinniu/dsh-daily-chat) 的 fork，差异说明见 [docs/FORK.md](./docs/FORK.md)，逐版改动见 [docs/FORK_CHANGELOG.md](./docs/FORK_CHANGELOG.md)。
