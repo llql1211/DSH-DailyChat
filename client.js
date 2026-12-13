@@ -2677,7 +2677,12 @@ window.__ModuleLoader__.load({
           // 工作's trailing band starts with the shared ellipsis menu trigger,
           // then archive, then pin. Borrow the factory rather than drawing a
           // lookalike: the menu, its entries and its keyboard handling stay
-          // DSH's, and an older shell simply has no trigger.
+          // DSH's, and an older shell simply has no trigger. `size: 'row'` is
+          // the factory's own list-row geometry (a 24px target with a 14px
+          // tertiary glyph on a transparent background), the same one 工作's
+          // session row uses. A `className` is not part of this factory's
+          // props — without `size` it renders an unstyled native button,
+          // which is a grey box next to the row's bare icon actions.
           const renderFactorySlot = props.renderFactorySlot;
           if (typeof renderFactorySlot === 'function') {
             const menuButton = renderFactorySlot('contextMenu.button', {
@@ -2686,7 +2691,7 @@ window.__ModuleLoader__.load({
                 value: { sessionId: row.id, displayTitle: row.displayTitle || row.id },
               },
               label: t('moreActions'),
-              className: 'dsc-rowact',
+              size: 'row',
             });
             if (menuButton !== null && menuButton !== undefined) {
               actions.push(h(React.Fragment, { key: 'more' }, menuButton));
